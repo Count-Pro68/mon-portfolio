@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imène MIRA — Compétences & Annexes</title>
+<link rel="icon" type="image/png" href="portfolio.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --c-bg:#e8e2da;--c-bg2:#ddd6cc;--c-bg3:#d2c9be;
+  --c-rose:#c9889e;--c-rose-d:#a8607a;--c-rose-dd:#7d3d52;
+  --c-bleu:#7daec9;--c-bleu-d:#4e86a8;--c-bleu-dd:#2d5f7a;
+  --c-beige:#c8b8a4;--c-beige-d:#a8927a;
+  --c-lavande:#9e90c8;
+  --c-ink:#18140e;--c-ink2:#3a3028;--c-ink3:#6e6055;
+  --c-white:#f5f0ea;
+  --c-dark:#1a1510;--c-dark2:#231e18;--c-dark3:#2e2720;
+  --ff-serif:'Cormorant Garamond',Georgia,serif;
+  --ff-sans:'Jost',system-ui,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff-sans);background:var(--c-bg);color:var(--c-ink);overflow-x:hidden;cursor:none;}
+::selection{background:var(--c-rose);color:var(--c-white);}
+
+/* CURSOR */
+#cursor{position:fixed;z-index:9999;pointer-events:none;width:10px;height:10px;border-radius:50%;background:var(--c-rose-dd);transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s;mix-blend-mode:multiply;}
+#cursor-ring{position:fixed;z-index:9998;pointer-events:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--c-rose-d);transform:translate(-50%,-50%);transition:width .5s var(--ease),height .5s var(--ease),border-color .3s;}
+body:has(a:hover) #cursor{width:18px;height:18px;background:var(--c-bleu-d);}
+body:has(a:hover) #cursor-ring{width:60px;height:60px;border-color:var(--c-bleu-d);}
+
+/* CANVAS */
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;}
+
+/*bouton*/
+.btn-glow{display:inline-block;padding:1rem 2.5rem;background:var(--c-rose-dd);color:white;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;text-decoration:none;border-radius:99px;transition:transform .3s var(--ease),box-shadow .3s;align-self:flex-start;}
+.btn-glow:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(125,61,82,.5);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.2rem 3.5rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s;}
+nav.scrolled{background:rgba(26,21,16,.93);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,136,158,.2);}
+.nav-logo{font-family:var(--ff-serif);font-size:1.3rem;font-weight:600;letter-spacing:.04em;color:var(--c-white);text-decoration:none;}
+.nav-logo em{font-style:italic;color:var(--c-rose);}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+
+/* Retour portfolio */
+.nav-back{
+  font-size:.7rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(245,240,234,.5);text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;
+  transition:color .3s;
+}
+.nav-back:hover{color:var(--c-white);}
+.nav-back svg{width:14px;height:14px;transition:transform .3s var(--ease);}
+.nav-back:hover svg{transform:translateX(-3px);}
+
+/* Lang dropdown */
+.lang-wrap{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,234,.6);background:rgba(255,255,255,.07);border:1px solid rgba(201,136,158,.3);border-radius:99px;padding:.35rem .9rem;cursor:none;transition:background .3s,color .3s,border-color .3s;}
+.lang-btn:hover{background:rgba(201,136,158,.2);color:var(--c-white);border-color:var(--c-rose);}
+.lang-btn svg{width:13px;height:13px;flex-shrink:0;}
+.lang-dropdown{position:absolute;top:calc(100% + .5rem);right:0;background:var(--c-dark2);border:1px solid rgba(201,136,158,.25);border-radius:10px;overflow:hidden;min-width:130px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .25s,transform .25s var(--ease);z-index:600;}
+.lang-dropdown.open{opacity:1;pointer-events:all;transform:translateY(0);}
+.lang-opt{display:flex;align-items:center;gap:.7rem;padding:.65rem 1rem;font-size:.72rem;letter-spacing:.1em;color:rgba(245,240,234,.6);cursor:none;transition:background .2s,color .2s;}
+.lang-opt:hover{background:rgba(201,136,158,.15);color:var(--c-white);}
+.lang-opt.active{color:var(--c-rose);}
+.lang-flag{font-size:14px;}
+
+/* HERO BANNER (mini) */
+#hero-banner{
+  min-height:52vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;overflow:hidden;
+  padding:0 4rem 4rem;
+  background:var(--c-dark);
+}
+.hb-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--ff-serif);font-size:clamp(8rem,18vw,18rem);font-weight:700;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(201,136,158,.07);white-space:nowrap;pointer-events:none;user-select:none;animation:driftBg 20s ease-in-out infinite alternate;}
+@keyframes driftBg{from{transform:translate(-50%,-50%) rotate(-1deg);}to{transform:translate(-48%,-52%) rotate(1deg);}}
+.blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);z-index:0;}
+.blob-1{width:400px;height:400px;background:radial-gradient(circle,rgba(201,136,158,.28),transparent 70%);top:-80px;right:-60px;animation:fb 12s ease-in-out infinite;}
+.blob-2{width:300px;height:300px;background:radial-gradient(circle,rgba(125,174,201,.22),transparent 70%);bottom:-40px;left:8%;animation:fb 15s ease-in-out infinite reverse;}
+@keyframes fb{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(20px,-15px) scale(1.04);}66%{transform:translate(-15px,20px) scale(.96);}}
+.hb-content{position:relative;z-index:2;}
+.hb-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-rose);margin-bottom:1.2rem;opacity:0;animation:revUp .8s .4s var(--ease) forwards;}
+.hb-tag::before{content:'';display:block;width:28px;height:1px;background:var(--c-rose);}
+.hb-title{font-family:var(--ff-serif);font-size:clamp(3rem,7vw,6.5rem);font-weight:300;line-height:.95;letter-spacing:-.02em;color:var(--c-white);opacity:0;animation:revUp .9s .6s var(--ease) forwards;}
+.hb-title em{font-style:italic;font-weight:600;color:var(--c-rose);display:block;}
+.hb-sub{max-width:480px;font-size:.95rem;font-weight:300;line-height:1.8;color:rgba(245,240,234,.45);margin-top:1.5rem;opacity:0;animation:revUp .8s .9s var(--ease) forwards;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--c-dark2);padding:1.1rem 0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(201,136,158,.18);border-bottom:1px solid rgba(201,136,158,.18);}
+.marquee-track{display:inline-flex;animation:mq 22s linear infinite;}
+.marquee-item{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2rem;font-family:var(--ff-serif);font-size:.9rem;font-style:italic;color:rgba(245,240,234,.3);}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--c-rose);}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--c-rose),var(--c-bleu),transparent);}
+
+/* SECTION COMMONS */
+.sw{position:relative;z-index:2;padding:6rem 4rem;max-width:1200px;margin:0 auto;}
+.eye{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--c-rose-d);display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;}
+.eye::after{content:'';flex:1;max-width:60px;height:1px;background:var(--c-rose);}
+.stitle{font-family:var(--ff-serif);font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;line-height:1.05;color:var(--c-ink);}
+.stitle em{font-style:italic;font-weight:600;color:var(--c-rose-dd);}
+.ssub{font-size:.9rem;font-weight:300;line-height:1.8;color:var(--c-ink3);margin-top:.8rem;max-width:500px;}
+
+/* ══════════════════════════════
+   COMPÉTENCES — grande case
+══════════════════════════════ */
+#competences{background:var(--c-bg);}
+
+.comp-card{
+  margin-top:3rem;
+  background:var(--c-white);
+  border:1px solid var(--c-beige);
+  border-radius:2rem;
+  overflow:hidden;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
+.comp-card.in-view{opacity:1;transform:translateY(0);}
+
+.comp-card-header{
+  padding:2.5rem 3rem 2rem;
+  border-bottom:1px solid var(--c-beige);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.comp-card-title{
+  font-family:var(--ff-serif);
+  font-size:1.8rem;font-weight:600;
+  color:var(--c-ink);
+}
+.comp-card-title em{font-style:italic;color:var(--c-rose-dd);}
+.comp-card-desc{font-size:.85rem;font-weight:300;color:var(--c-ink3);max-width:420px;line-height:1.7;}
+
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+.comp-cat{
+  padding:2.5rem 2.8rem;
+  border-right:1px solid var(--c-beige);
+  border-bottom:1px solid var(--c-beige);
+  transition:background .3s;
+}
+.comp-cat:hover{background:rgba(201,136,158,.04);}
+.comp-cat:nth-child(3n){border-right:none;}
+.comp-cat:nth-last-child(-n+3){border-bottom:none;}
+
+.comp-cat-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+  font-size:18px;
+}
+.ci-rose{background:rgba(201,136,158,.18);}
+.ci-bleu{background:rgba(125,174,201,.18);}
+.ci-lav{background:rgba(158,144,200,.18);}
+.ci-beige{background:rgba(200,184,164,.2);}
+
+.comp-cat-name{
+  font-family:var(--ff-serif);
+  font-size:1.15rem;font-weight:600;
+  color:var(--c-ink);margin-bottom:1rem;
+}
+.comp-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.ctag{
+  padding:.28rem .8rem;
+  border-radius:99px;
+  font-size:.72rem;font-weight:400;letter-spacing:.05em;
+  border:1px solid;
+  transition:transform .2s,box-shadow .2s;
+}
+.ctag:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+.ct-rose{border-color:var(--c-rose-d);color:var(--c-rose-dd);background:rgba(201,136,158,.1);}
+.ct-bleu{border-color:var(--c-bleu-d);color:var(--c-bleu-dd);background:rgba(125,174,201,.1);}
+.ct-lav{border-color:#7a6db0;color:#4a3d80;background:rgba(158,144,200,.12);}
+.ct-beige{border-color:var(--c-beige-d);color:var(--c-ink2);background:rgba(200,184,164,.18);}
+
+/* Niveau de maîtrise */
+.comp-level{
+  display:flex;align-items:center;gap:.5rem;
+  margin-top:1.2rem;
+}
+.level-bar{
+  flex:1;height:3px;
+  background:var(--c-beige);
+  border-radius:99px;overflow:hidden;
+}
+.level-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--c-rose-d),var(--c-rose));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1s var(--ease);
+}
+.comp-card.in-view .level-fill{transform:scaleX(1);}
+.level-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink3);white-space:nowrap;}
+
+/* ══════════════════════════════
+   PIÈCES JOINTES — grande case
+══════════════════════════════ */
+#annexes{background:var(--c-bg2);}
+
+.annex-card{
+  margin-top:3rem;
+  background:var(--c-dark);
+  border:1px solid rgba(201,136,158,.15);
+  border-radius:2rem;
+  overflow:hidden;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
+.annex-card.in-view{opacity:1;transform:translateY(0);}
+
+.annex-card-header{
+  padding:2.5rem 3rem 2rem;
+  border-bottom:1px solid rgba(201,136,158,.12);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.annex-card-title{
+  font-family:var(--ff-serif);
+  font-size:1.8rem;font-weight:600;
+  color:var(--c-white);
+}
+.annex-card-title em{font-style:italic;color:var(--c-rose);}
+.annex-card-desc{font-size:.85rem;font-weight:300;color:rgba(245,240,234,.4);max-width:420px;line-height:1.7;}
+
+.annex-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+}
+.annex-item{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  padding:2.2rem 2.5rem;
+  border-right:1px solid rgba(201,136,158,.1);
+  border-bottom:1px solid rgba(201,136,158,.1);
+  text-decoration:none;
+  transition:background .3s var(--ease);
+  cursor:none;
+}
+.annex-item:hover{background:rgba(201,136,158,.07);}
+.annex-item:nth-child(3n){border-right:none;}
+.annex-item:nth-last-child(-n+3){border-bottom:none;}
+
+.annex-icon{
+  width:48px;height:48px;border-radius:14px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease);
+}
+.annex-item:hover .annex-icon{transform:scale(1.08);}
+.ai-rose{background:rgba(201,136,158,.18);}
+.ai-bleu{background:rgba(125,174,201,.18);}
+.ai-lav{background:rgba(158,144,200,.18);}
+.ai-beige{background:rgba(200,184,164,.14);}
+.ai-green{background:rgba(100,180,140,.15);}
+.ai-gold{background:rgba(200,170,90,.15);}
+
+.annex-body{flex:1;}
+.annex-name{
+  font-family:var(--ff-serif);
+  font-size:1.05rem;font-weight:600;
+  color:var(--c-white);margin-bottom:.3rem;line-height:1.2;
+}
+.annex-desc{font-size:.78rem;font-weight:300;color:rgba(245,240,234,.42);line-height:1.5;margin-bottom:.8rem;}
+.annex-meta{display:flex;align-items:center;gap:.6rem;}
+.annex-badge{
+  padding:.15rem .65rem;border-radius:99px;
+  font-size:.65rem;font-weight:400;letter-spacing:.06em;
+}
+.ab-rose{background:rgba(201,136,158,.2);color:var(--c-rose);border:1px solid rgba(201,136,158,.3);}
+.ab-bleu{background:rgba(125,174,201,.2);color:var(--c-bleu);border:1px solid rgba(125,174,201,.3);}
+.ab-lav{background:rgba(158,144,200,.2);color:#b0a8e0;border:1px solid rgba(158,144,200,.3);}
+.ab-beige{background:rgba(200,184,164,.15);color:var(--c-beige);border:1px solid rgba(200,184,164,.25);}
+.ab-green{background:rgba(100,180,140,.15);color:#7ecfaa;border:1px solid rgba(100,180,140,.25);}
+.ab-gold{background:rgba(200,170,90,.15);color:#c8b060;border:1px solid rgba(200,170,90,.25);}
+
+.annex-size{font-size:.65rem;color:rgba(245,240,234,.25);letter-spacing:.06em;}
+
+.annex-dl{
+  margin-top:.6rem;
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(245,240,234,.3);
+  transition:color .2s;
+}
+.annex-item:hover .annex-dl{color:var(--c-rose);}
+.annex-dl svg{width:13px;height:13px;}
+
+/* FOOTER */
+footer{
+  background:var(--c-dark);padding:1.8rem 4rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.fl{font-family:var(--ff-serif);font-size:1rem;font-style:italic;color:rgba(245,240,234,.22);}
+.fl span{color:var(--c-rose);}
+.fr{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,234,.15);}
+
+/* ANIMATIONS */
+@keyframes revUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  #hero-banner{padding:0 1.5rem 3rem;}
+  .sw{padding:4rem 1.5rem;}
+  .comp-grid,.annex-grid{grid-template-columns:1fr 1fr;}
+  .comp-cat:nth-child(2n){border-right:none;}
+  .comp-cat:nth-child(3n){border-right:1px solid var(--c-beige);}
+  .annex-item:nth-child(2n){border-right:none;}
+  .annex-item:nth-child(3n){border-right:1px solid rgba(201,136,158,.1);}
+  footer{flex-direction:column;padding:1.5rem;}
+}
+@media(max-width:600px){
+  .comp-grid,.annex-grid{grid-template-columns:1fr;}
+  .comp-cat,.annex-item{border-right:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!------------------------------------------------------------------------------ HTML ------------------------------------------------------------------------------>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="imene_mira.html" class="nav-logo">MY <em>PORTFOLIO</em></a>
+  <div class="nav-right">
+    <a href="imene_mira.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span data-i18n="back">Retour au portfolio</span>
+    </a>
+    <div class="lang-wrap">
+      <div class="lang-btn" id="langBtn" onclick="toggleLang()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        <span id="langLabel">FR</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section id="hero-banner">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hb-bg">Imène MIRA </div>
+  <div class="hb-content">
+    <div class="hb-tag" data-i18n="tag">Compétences & Annexes</div>
+    <h1 class="hb-title">
+      <span style="font-weight:200;color:rgba(245,240,234,.55);">Projet</span>
+      <em data-i18n="hero_em">Mettre en oeuvre un système de transmission
+      </em>
+    </h1>
+    <p class="hb-sub" data-i18n="hero_sub">Un aperçu de mes compétences techniques et de mes travaux. <br>Rapports, documentations et livrables réalisés au cours de ma formation.</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Développement Web <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Python <span class="marquee-dot"></span></span>
+    <span class="marquee-item">JavaScript <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SQL <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Linux <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Design UI <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Shell <span class="marquee-dot"></span></span>
+    <span class="marquee-item">HTML - CSS <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Développement Web <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Python <span class="marquee-dot"></span></span>
+    <span class="marquee-item">JavaScript <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SQL <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Linux <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Design UI <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Shell <span class="marquee-dot"></span></span>
+    <span class="marquee-item">HTML - CSS <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     Compétences R&T 
+══════════════════════════════ -->
+<div class="comp-grid"></div>
+  <section id="competences">
+  <div class="sw">
+    <p class="eye reveal" data-i18n="comp_eye">Savoir-faire</p>
+    <h2 class="stitle reveal">Mes <em data-i18n="comp_em">Compétences</em></h2>
+    <p class="ssub reveal" data-i18n="comp_sub">Compétences B.U.T Réseaux et Télécommuications - DevCloud</p>
+    <div class="comp-card reveal">
+      <div class="comp-card-header">
+        <div>
+          <p class="comp-card-title">Compétences et Ressources du <em>B.U.T R&T</em></p> 
+          <br>Compétence acquise lors de ce projet : Connecter</br>
+        </div>
+        <a href="programme_national.pdf" class="btn-glow" data-i18n="cta_btn">Voir le Programme National</a>
+      </div>
+      <div class="comp-card-header">
+        <p class="ssub reveal" data-i18n="comp_sub">
+        <br>R3.05 | Chaînes de transmissions numériques
+        <br>R3.06 | Fibres optiques et propagation
+        <br>R3.07 | Réseaux d’accès 
+        <br>R3.11 | Anglais professionnel 1 
+        <br>R3.12 | Expression-Culture-Communication professionnelles : Savoir collaborer
+        <br>R3.13 | Projet Personnel et Professionnel
+        <br>R3.14 | Analyse de Fourier
+        <br>R3.15 | Gestion de projet 2 : Utiliser les méthodes de gestion de projet
+        </p>
+      </div>
+    </div><!-- /comp-grid -->
+  </div><!-- /comp-card -->
+</section>
+
+
+<!-- ══════════════════════════════
+     Apprentissage critiques
+══════════════════════════════ -->
+<div class="comp-grid"></div>
+  <section id="competences">
+  <div class="sw">
+    <p class="eye reveal" data-i18n="comp_eye">Savoir-faire</p>
+    <h2 class="stitle reveal">Mes <em data-i18n="comp_em">Apprentissages critiques</em></h2>
+    <p class="ssub reveal" data-i18n="comp_sub">Apprentissages acquis lors de mon projet</p>
+
+    <div class="comp-card reveal">
+      <div class="comp-card-header">
+        <div>
+          <p class="comp-card-title">Apprentissage <em>critique</em></p>         
+        </div>
+        <a href="programme_national.pdf" class="btn-glow" data-i18n="cta_btn">Voir le Programme National</a>
+      </div>
+      <div class="comp-card-header">
+        <p class="ssub reveal" data-i18n="comp_sub">
+        <br>AC22.01 | Déployer et caractériser des systèmes de transmissions complexes 
+        <br>AC22.03 | Mettre en place une connexion multisite via un réseau opérateur 
+        <br>AC22.04 | Déployer des réseaux d’accès des opérateurs 
+        <br>AC22.05 | Capacité à questionner un cahier des charges RT
+        </p>
+      </div>
+    </div><!-- /comp-grid -->
+  </div><!-- /comp-card -->
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════
+     PIÈCES JOINTES
+══════════════════════════════ -->
+<section id="annexes">
+  <div class="sw">
+    <p class="eye reveal" style="color:var(--c-rose);" data-i18n="annex_eye">Documents</p>
+    <h2 class="stitle reveal" style="color:var(--c-ink);">Pièces <em data-i18n="annex_em">jointes</em></h2>
+    <p class="ssub reveal" data-i18n="annex_sub">Rapports, documentations et livrables produits durant les projets, attestant</p>
+
+    <div class="annex-card reveal">
+      <div class="annex-card-header">
+        <div>
+          <p class="annex-card-title">Documents & <em>Livrables</em></p>
+        </div>
+        <p class="annex-card-desc" data-i18n="annex_desc">Cliquez sur un document pour le consulter.</p>
+      </div>
+
+      <div class="annex-grid">
+
+        <!-- Rapport SAE -->
+        <a href="#" class="annex-item">
+          <div class="annex-icon ai-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c-rose)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="annex-body">
+            <p class="annex-name">Rapport SAE</p>
+            <p class="annex-desc" data-i18n="doc1_desc">Rapport de Situation d'Apprentissage et d'Évaluation — analyse, méthodologie et résultats.</p>
+            <div class="annex-meta">
+              <span class="annex-badge ab-rose">PDF</span>
+              <span class="annex-size">— Mo</span>
+            </div>
+            <p class="annex-dl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              </svg>
+              <span data-i18n="dl">Non disponible</span>
+            </p>
+          </div>
+        </a>
+
+        <!-- Présentation -->
+        <a href="#" class="annex-item">
+          <div class="annex-icon ai-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7ecfaa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="9 9 12 6 15 9"/><line x1="12" y1="6" x2="12" y2="13"/></svg>
+          </div>
+          <div class="annex-body">
+            <p class="annex-name">Présentation soutenance</p>
+            <p class="annex-desc" data-i18n="doc5_desc">Support de présentation utilisé lors de la soutenance — diapositives et notes.</p>
+            <div class="annex-meta">
+              <span class="annex-badge ab-green">PDF</span>
+              <span class="annex-size">— Mo</span>
+            </div>
+            <p class="annex-dl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              </svg>
+              <span data-i18n="dl">Non disponible</span>
+            </p>
+          </div>
+        </a>
+
+        <!-- Dossier de projet -->
+        <a href="#" class="annex-item">
+          <div class="annex-icon ai-beige">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c-beige)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="annex-body">
+            <p class="annex-name">Fichier Projet</p>
+            <p class="annex-desc" data-i18n="doc4_desc">Dossier complet du projet — cahier des charges, conception, réalisation et tests.</p>
+            <div class="annex-meta">
+              <span class="annex-badge ab-beige">PDF</span>
+              <span class="annex-size">— Mo</span>
+            </div>
+            <p class="annex-dl">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              </svg>
+              <span data-i18n="dl">Non disponible</span>
+            </p>
+          </div>
+        </a>
+
+      </div><!-- /annex-grid -->
+    </div><!-- /annex-card -->
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Imène <span>MIRA</span> — Portfolio 2026</div>
+  <div class="fr" data-i18n="foot_r">Conçu avec soin · Fait à la main</div>
+</footer>
+
+<!------------------------------------------------------------------------------------------------------FIN HTML--------------------------------------------------------------------------------------------->
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=-100,my=-100,rx=-100,ry=-100;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function ac(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ac);})();
+
+/* NAV SCROLL */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+/* PARTICLES */
+const cv=document.getElementById('particle-canvas'),ct=cv.getContext('2d');
+let W,H,pts=[];
+function rsz(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rsz();window.addEventListener('resize',rsz);
+const pcols=['#c9889e','#7daec9','#9e90c8','#c8b8a4','#a8607a'];
+class Pt{
+  constructor(){this.r(true);}
+  r(i){this.x=Math.random()*W;this.y=i?Math.random()*H:H+20;this.sz=Math.random()*2.5+.8;this.c=pcols[~~(Math.random()*5)];this.sy=-(Math.random()*.35+.1);this.sx=(Math.random()-.5)*.25;this.a=Math.random()*.4+.1;this.l=Math.random()*280+180;this.ag=0;}
+  u(){this.x+=this.sx;this.y+=this.sy;this.ag++;if(this.ag>this.l)this.r(false);}
+  d(){const f=Math.min(this.ag/60,1)*Math.min((this.l-this.ag)/60,1);ct.globalAlpha=this.a*f;ct.fillStyle=this.c;ct.beginPath();ct.arc(this.x,this.y,this.sz,0,Math.PI*2);ct.fill();}
+}
+for(let i=0;i<65;i++)pts.push(new Pt());
+(function ap(){ct.clearRect(0,0,W,H);pts.forEach(p=>{p.u();p.d();});ct.globalAlpha=1;requestAnimationFrame(ap);})();
+
+/* SCROLL REVEAL + barres de compétence */
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in-view'),i*80);});
+},{threshold:.1});
+document.querySelectorAll('.reveal,.comp-card,.annex-card').forEach(el=>obs.observe(el));
+
+/* LANG */
+function toggleLang(){document.getElementById('langDD').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))document.getElementById('langDD').classList.remove('open');});
+
+const T={
+  fr:{
+    back:'Retour au portfolio',tag:'Compétences & Annexes',
+    hero_em:'savoir-faire.',
+    hero_sub:"Un aperçu de mes compétences techniques et de mes travaux — rapports, documentations et livrables réalisés au cours de ma formation.",
+    comp_eye:'Savoir-faire',comp_em:'compétences',
+    comp_sub:"Langages, outils et domaines maîtrisés au fil de ma formation et de mes projets personnels.",
+    comp_desc:"Un ensemble de compétences acquises en cours, en SAÉ et à travers mes projets personnels.",
+    cat1:'Langages de programmation',cat2:'Web & Frameworks',cat3:'Bases de données',
+    cat4:'Systèmes & Réseaux',cat5:'Outils & Environnements',cat6:'Compétences transversales',
+    lvl_bon:'Bon niveau',lvl_inter:'Intermédiaire',lvl_avance:'Avancé',
+    annex_eye:'Documents',annex_em:'jointes',
+    annex_sub:"Rapports, documentations et livrables produits au cours de ma formation — disponibles en téléchargement.",
+    annex_desc:"Cliquez sur un document pour le télécharger ou le consulter.",
+    doc1_desc:"Rapport de Situation d'Apprentissage et d'Évaluation — analyse, méthodologie et résultats.",
+    doc2_desc:"Documentation technique du matériel utilisé — configurations, schémas et spécifications.",
+    doc3_desc:"Compte-rendu détaillé de mon stage — missions réalisées, compétences développées, bilan.",
+    doc4_desc:"Dossier complet du projet — cahier des charges, conception, réalisation et tests.",
+    doc5_desc:"Support de présentation utilisé lors de la soutenance — diapositives et notes.",
+    doc6_desc:"Architecture réseau, adressage IP, configurations des équipements et topologie.",
+    dl:'Télécharger',foot_r:'Conçu avec soin · Fait à la main'
+  },
+  en:{
+    back:'Back to portfolio',tag:'Skills & Attachments',
+    hero_em:'expertise.',
+    hero_sub:"An overview of my technical skills and work — reports, documentation and deliverables produced during my studies.",
+    comp_eye:'Expertise',comp_em:'skills',
+    comp_sub:"Languages, tools and domains mastered through my studies and personal projects.",
+    comp_desc:"A set of skills acquired in class, through SAÉ projects and personal initiatives.",
+    cat1:'Programming languages',cat2:'Web & Frameworks',cat3:'Databases',
+    cat4:'Systems & Networks',cat5:'Tools & Environments',cat6:'Soft skills',
+    lvl_bon:'Good level',lvl_inter:'Intermediate',lvl_avance:'Advanced',
+    annex_eye:'Documents',annex_em:'attachments',
+    annex_sub:"Reports, documentation and deliverables produced during my studies — available for download.",
+    annex_desc:"Click on a document to download or view it.",
+    doc1_desc:"SAÉ Report — Situational Learning and Assessment report covering analysis, methodology and results.",
+    doc2_desc:"Hardware technical documentation — configurations, diagrams and specifications.",
+    doc3_desc:"Detailed internship report — completed missions, skills developed, and summary.",
+    doc4_desc:"Complete project file — specifications, design, implementation and testing.",
+    doc5_desc:"Presentation slides used during the defence — slides and notes.",
+    doc6_desc:"Network architecture, IP addressing, equipment configurations and topology.",
+    dl:'Download',foot_r:'Crafted with care · Handmade'
+  },
+  es:{
+    back:'Volver al portfolio',tag:'Habilidades & Anexos',
+    hero_em:'conocimientos.',
+    hero_sub:"Un resumen de mis habilidades técnicas y trabajos — informes, documentación y entregables realizados durante mi formación.",
+    comp_eye:'Habilidades',comp_em:'competencias',
+    comp_sub:"Lenguajes, herramientas y áreas dominadas a lo largo de mi formación y proyectos personales.",
+    comp_desc:"Conjunto de habilidades adquiridas en clase, en proyectos SAÉ y a través de iniciativas personales.",
+    cat1:'Lenguajes de programación',cat2:'Web & Frameworks',cat3:'Bases de datos',
+    cat4:'Sistemas & Redes',cat5:'Herramientas & Entornos',cat6:'Habilidades transversales',
+    lvl_bon:'Buen nivel',lvl_inter:'Intermedio',lvl_avance:'Avanzado',
+    annex_eye:'Documentos',annex_em:'adjuntos',
+    annex_sub:"Informes, documentación y entregables producidos durante mi formación — disponibles para descarga.",
+    annex_desc:"Haz clic en un documento para descargarlo o consultarlo.",
+    doc1_desc:"Informe SAÉ — análisis, metodología y resultados de la situación de aprendizaje.",
+    doc2_desc:"Documentación técnica del material utilizado — configuraciones, esquemas y especificaciones.",
+    doc3_desc:"Informe detallado de prácticas — misiones realizadas, competencias desarrolladas, balance.",
+    doc4_desc:"Dossier completo del proyecto — especificaciones, diseño, implementación y pruebas.",
+    doc5_desc:"Presentación utilizada en la defensa — diapositivas y notas.",
+    doc6_desc:"Arquitectura de red, direccionamiento IP, configuraciones de equipos y topología.",
+    dl:'Descargar',foot_r:'Diseñado con cuidado · Hecho a mano'
+  }
+};
+let lang='fr';
+function setLang(l){
+  lang=l;const t=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[k]!==undefined)el.innerHTML=t[k];});
+  document.getElementById('langLabel').textContent=l.toUpperCase();
+  document.querySelectorAll('.lang-opt').forEach(o=>o.classList.remove('active'));
+  document.querySelectorAll('.lang-opt')[l==='fr'?0:l==='en'?1:2].classList.add('active');
+  document.getElementById('langDD').classList.remove('open');
+  document.documentElement.lang=l;
+}
+</script>
+</body>
+</html>
